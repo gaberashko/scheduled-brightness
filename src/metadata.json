@@ -1,0 +1,6 @@
+{
+    "uuid": "scheduled-brightness@custom",
+    "name": "Scheduled Brightness",
+    "description": "Adjusts screen brightness manually or on a time schedule",
+    "icon": "display-brightness-symbolic"
+}

@@ -1,0 +1,37 @@
+{
+    "header-schedule": {
+        "type": "header",
+        "description": "Brightness Schedule"
+    },
+    "schedule-enabled": {
+        "type": "switch",
+        "default": true,
+        "description": "Enable scheduled brightness changes"
+    },
+    "day-time": {
+        "type": "timechooser",
+        "description": "Daytime start",
+        "default": { "h": 7, "m": 0, "s": 0 }
+    },
+    "day-brightness": {
+        "type": "scale",
+        "default": 80,
+        "min": 10,
+        "max": 100,
+        "step": 5,
+        "description": "Daytime brightness (%)"
+    },
+    "night-time": {
+        "type": "timechooser",
+        "description": "Nighttime start",
+        "default": { "h": 20, "m": 0, "s": 0 }
+    },
+    "night-brightness": {
+        "type": "scale",
+        "default": 30,
+        "min": 10,
+        "max": 100,
+        "step": 5,
+        "description": "Nighttime brightness (%)"
+    }
+}
