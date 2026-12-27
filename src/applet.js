@@ -6,6 +6,10 @@ const Gio = imports.gi.Gio;
 const GLib = imports.gi.GLib;
 const St = imports.gi.St;
 const Util = imports.misc.util;
+const Clutter = imports.gi.Clutter;
+
+const MIN_BRIGHTNESS = 5;
+const MAX_BRIGHTNESS = 100;
 
 class ScheduledBrightnessApplet extends Applet.IconApplet {
     _init(metadata, orientation, panel_height, instance_id) {
@@ -46,8 +50,10 @@ class ScheduledBrightnessApplet extends Applet.IconApplet {
         this.menu = new Applet.AppletPopupMenu(this, orientation);
         this._menuManager.addMenu(this.menu);
 
-        let initialBrightness = this._getCurrentBrightness();
-        this._buildMenu(initialBrightness);
+        this._currentBrightness = this._getCurrentBrightness();
+        this._buildMenu(this._currentBrightness);
+
+        this.actor.connect("scroll-event", (actor, event) => this._onScrollEvent(event));
 
         // Start 60-second loop to check the schedule
         this._lastAppliedPhase = null;
@@ -122,6 +128,32 @@ class ScheduledBrightnessApplet extends Applet.IconApplet {
         this.menu.toggle();
     }
 
+    _onScrollEvent(event) {
+        let direction = event.get_scroll_direction();
+        let step = 2;
+        let delta = 0;
+
+        if (direction === Clutter.ScrollDirection.UP) {
+            delta = step;
+        } else if (direction === Clutter.ScrollDirection.DOWN) {
+            delta = -step;
+        } else if (direction === Clutter.ScrollDirection.SMOOTH) {
+            let [, dy] = event.get_scroll_delta();
+            if (dy < 0) delta = +step;
+            else if (dy > 0) delta = -step;
+        }
+        if (delta !== 0) {
+            let next = Math.max(
+                MIN_BRIGHTNESS,
+                Math.min(MAX_BRIGHTNESS, this._currentBrightness + delta),
+            );
+            this._slider.setValue(next / 100);
+            this._applyBrightness(next);
+        }
+
+        return Clutter.EVENT_STOP;
+    }
+
     _onScheduleSettingChanged() {
         if (this._scheduleSwitch) {
             this._scheduleSwitch.setToggleState(this.scheduleEnabled);
@@ -168,7 +200,8 @@ class ScheduledBrightnessApplet extends Applet.IconApplet {
     }
 
     _applyBrightness(percent) {
-        let safePercent = Math.max(5, Math.min(100, percent));
+        let safePercent = Math.max(MIN_BRIGHTNESS, Math.min(MAX_BRIGHTNESS, percent));
+        this._currentBrightness = safePercent;
         this._brightnessLabel.label.set_text(`Brightness: ${safePercent}%`);
         this.set_applet_tooltip(`Brightness: ${safePercent}%`);
 
