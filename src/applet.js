@@ -147,7 +147,6 @@ class ScheduledBrightnessApplet extends Applet.IconApplet {
                 MIN_BRIGHTNESS,
                 Math.min(MAX_BRIGHTNESS, this._currentBrightness + delta),
             );
-            this._slider.setValue(next / 100);
             this._applyBrightness(next);
         }
 
@@ -199,11 +198,8 @@ class ScheduledBrightnessApplet extends Applet.IconApplet {
         }
     }
 
-    _applyBrightness(percent) {
-        let safePercent = Math.max(MIN_BRIGHTNESS, Math.min(MAX_BRIGHTNESS, percent));
-        this._currentBrightness = safePercent;
-        this._brightnessLabel.label.set_text(`Brightness: ${safePercent}%`);
-        this.set_applet_tooltip(`Brightness: ${safePercent}%`);
+    _applyBrightness(targetPercent) {
+        let safePercent = Math.max(MIN_BRIGHTNESS, Math.min(MAX_BRIGHTNESS, targetPercent));
 
         try {
             this._powerProxy.call_sync(
@@ -213,6 +209,13 @@ class ScheduledBrightnessApplet extends Applet.IconApplet {
                 -1,
                 null,
             );
+
+            let roundedPercentBrightness = Math.round(this._getCurrentBrightness());
+            this._currentBrightness = roundedPercentBrightness;
+
+            this._slider.setValue(roundedPercentBrightness / 100);
+            this._brightnessLabel.label.set_text(`Brightness: ${roundedPercentBrightness}%`);
+            this.set_applet_tooltip(`Brightness: ${roundedPercentBrightness}%`);
         } catch (e) {
             global.logError(`[scheduled-brightness@custom] Failed to set brightness: ${e}`);
         }
