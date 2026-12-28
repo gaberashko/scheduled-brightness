@@ -1,6 +1,6 @@
 # Scheduled-Brightness
 
-Applet made for Linux Cinnamon interfaces that provides brightness-adjust slider, and a schedulable day/night brightness override.
+Applet made for Linux Cinnamon desktop environments that provides brightness-adjust slider, and a schedulable day/night brightness override.
 
 <p align="center">
     <img src="public/1.png" width=100%>
@@ -18,9 +18,9 @@ Applet made for Linux Cinnamon interfaces that provides brightness-adjust slider
 
 ## About
 
-Scheduled Brightness is a custom-made applet for Linux Mint (Cinnamon) that provides a brightness-adjust slider, and a schedulable day/night brightness override.
+Scheduled Brightness is a custom-made applet for Linux Cinnamon desktop environments that provides a brightness-adjust slider, and a schedulable day/night brightness override.
 
-This was created to address an issue in Linux Mint of adjusting brightness based on the time of day. Navigating to the power management settings to adjust the brightness seemed inconvenient, and the existing applets either only controlled the spectrum of colors displayed (but not the brightness), or competed with native night-mode display settings.
+This was created to address an issue encountered in Linux Mint of adjusting brightness based on the time of day. Navigating to the power management settings to adjust the brightness seemed inconvenient, and the existing applets either only controlled the spectrum of colors displayed (but not the brightness), or competed with native night-mode display settings.
 
 The applet is lightweight, and doesn't compete with other display programs. It checks the day/night schedule configuration to set a brightness as a reminder to be conscious of your device's blue-light.
 
@@ -28,7 +28,7 @@ The applet is lightweight, and doesn't compete with other display programs. It c
 
 ## Installation
 
-The following steps can be taken to install Brightness Scheduler in Linux Mint OS:
+The following steps can be taken to install Brightness Scheduler in Linux OS with Cinnamon desktop:
 
 1. Download and extract the repository.
 2. Open the extracted repository folder in terminal
@@ -60,12 +60,12 @@ The applet provides a quick-access slider to adjust screen brightness. It achiev
 4. Set your **Nighttime start** time and **Nighttime brightness (%)**.
 
 <p align="center">
-    <img src="public/3.png" width=95%>
+    <img src="public/3.png" width=75%>
 </p>
 
 ## Tech Stack
 
-- **JavaScript** - Used to build the core logic and behavior of the Linux Cinnamon applet.
+- **JavaScript** - Used to build the core logic and behavior of the Cinnamon applet.
 
 ### Enjoy!
 
